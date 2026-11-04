@@ -101,6 +101,11 @@ Llama-3.2-3B's **paper** library calls two helpers it never defines, so 346 of
 its 672 programs crash; the paper column above scores it with reconstructed
 helpers. That does not affect the Llama-3.2-3B programs here.
 
+Nov 2026: fixed `GPT2TokShim.convert_tokens_to_ids`. Before the fix,
+`embedding_similarity` returned 0, so branches that depended on it never ran.
+10 GPT-2 programs change output; the scores in `gpt2.iou.json` predate the fix
+and will be updated after the next full evaluation.
+
 ## Interactive viewer
 
 https://huggingface.co/spaces/AmiriHayes/attention-head-atlas
