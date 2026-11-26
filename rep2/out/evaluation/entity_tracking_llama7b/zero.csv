@@ -1,0 +1,6 @@
+source,group,heads,accuracy,answer_prob
+zero,struct_reader,5,0.214,0.04429129520387505
+zero,pos_transmitter,7,0.122,0.024602368708961875
+zero,pos_detector,20,0.002,0.0036430325259134404
+zero,value_fetcher,40,0.148,0.026675082500616554
+zero,circuit,67,0.0,0.002151490879361518

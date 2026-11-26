@@ -1,0 +1,2 @@
+{"command": "evaluate", "argv": ["entity_tracking_llama7b", "unmodified", "zero", "first_token"], "date": "2026-11-22T23:00:08", "commit": "4741a029da39e5fb5152d836726b7ef6a18de1f8", "dirty": true}
+{"command": "evaluate", "argv": ["entity_tracking_llama7b", "et_contrast_r6"], "date": "2026-11-23T20:46:13", "commit": "3ba4c82aa358f62a695a004fb995d32f10d39634", "dirty": true}

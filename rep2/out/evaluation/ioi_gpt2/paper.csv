@@ -1,0 +1,10 @@
+source,group,heads,accuracy,logit_diff
+paper,induction,5,0.81,1.7235015869140624
+paper,fuzzy induction,2,1.0,3.319306297302246
+paper,previous token,2,1.0,3.988822860717773
+paper,duplicate token,2,0.99,3.2541522216796874
+paper,s inhibition,4,0.73,0.6020892333984375
+paper,name mover,3,1.0,4.017329444885254
+paper,negative name mover,2,1.0,7.2567063903808595
+paper,backup name mover,8,1.0,3.579876174926758
+paper,circuit,28,0.27,-1.0370996475219727

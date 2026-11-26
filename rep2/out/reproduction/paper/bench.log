@@ -1,0 +1,47 @@
+nohup: ignoring input
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1937.02it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+19:41:34 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+19:59:25 sweep: 7/144 heads replaced, HellaSwag 0.315, PIQA 0.63, SciQ 0.47, ARC-Easy 0.35, Social IQA 0.41, COPA 0.55
+20:08:08 sweep: 14/144 heads replaced, HellaSwag 0.32, PIQA 0.62, SciQ 0.46, ARC-Easy 0.35, Social IQA 0.41, COPA 0.55
+20:17:26 sweep: 21/144 heads replaced, HellaSwag 0.32, PIQA 0.63, SciQ 0.45, ARC-Easy 0.355, Social IQA 0.405, COPA 0.54
+20:26:13 sweep: 28/144 heads replaced, HellaSwag 0.315, PIQA 0.62, SciQ 0.435, ARC-Easy 0.355, Social IQA 0.39, COPA 0.55
+20:37:05 sweep: 36/144 heads replaced, HellaSwag 0.31, PIQA 0.62, SciQ 0.44, ARC-Easy 0.35, Social IQA 0.4, COPA 0.54
+20:47:02 sweep: 43/144 heads replaced, HellaSwag 0.315, PIQA 0.62, SciQ 0.435, ARC-Easy 0.345, Social IQA 0.405, COPA 0.54
+20:59:46 sweep: 57/144 heads replaced, HellaSwag 0.285, PIQA 0.615, SciQ 0.425, ARC-Easy 0.34, Social IQA 0.415, COPA 0.54
+21:11:47 sweep: 72/144 heads replaced, HellaSwag 0.29, PIQA 0.595, SciQ 0.42, ARC-Easy 0.33, Social IQA 0.41, COPA 0.54
+21:26:48 sweep: 108/144 heads replaced, HellaSwag 0.26, PIQA 0.585, SciQ 0.385, ARC-Easy 0.32, Social IQA 0.415, COPA 0.5
+21:42:52 sweep: 144/144 heads replaced, HellaSwag 0.27, PIQA 0.575, SciQ 0.375, ARC-Easy 0.28, Social IQA 0.385, COPA 0.51
+21:52:31 sweep: 7/144 heads replaced, HellaSwag 0.34, PIQA 0.62, SciQ 0.43, ARC-Easy 0.36, Social IQA 0.385, COPA 0.56
+22:02:22 sweep: 14/144 heads replaced, HellaSwag 0.33, PIQA 0.63, SciQ 0.47, ARC-Easy 0.365, Social IQA 0.395, COPA 0.57
+23:09:18 sweep: 21/144 heads replaced, HellaSwag 0.305, PIQA 0.655, SciQ 0.47, ARC-Easy 0.36, Social IQA 0.405, COPA 0.55
+23:18:35 sweep: 28/144 heads replaced, HellaSwag 0.305, PIQA 0.65, SciQ 0.445, ARC-Easy 0.355, Social IQA 0.41, COPA 0.53
+23:28:12 sweep: 36/144 heads replaced, HellaSwag 0.29, PIQA 0.635, SciQ 0.445, ARC-Easy 0.375, Social IQA 0.425, COPA 0.54
+23:37:37 sweep: 43/144 heads replaced, HellaSwag 0.285, PIQA 0.635, SciQ 0.45, ARC-Easy 0.37, Social IQA 0.405, COPA 0.55
+23:47:31 sweep: 57/144 heads replaced, HellaSwag 0.26, PIQA 0.6, SciQ 0.395, ARC-Easy 0.335, Social IQA 0.42, COPA 0.63
+23:57:11 sweep: 72/144 heads replaced, HellaSwag 0.29, PIQA 0.59, SciQ 0.42, ARC-Easy 0.335, Social IQA 0.41, COPA 0.53
+00:06:59 sweep: 108/144 heads replaced, HellaSwag 0.255, PIQA 0.565, SciQ 0.355, ARC-Easy 0.3, Social IQA 0.37, COPA 0.51
+00:17:13 sweep: 144/144 heads replaced, HellaSwag 0.25, PIQA 0.465, SciQ 0.295, ARC-Easy 0.22, Social IQA 0.36, COPA 0.49
+
+[benchmarks] accuracy, 200 questions per benchmark
+baseline   0%  same as paper 6/6, max |diff| 0.000
+chosen     5%  same as paper 6/6, max |diff| 0.000
+chosen    10%  same as paper 6/6, max |diff| 0.000
+chosen    15%  same as paper 6/6, max |diff| 0.000
+chosen    20%  same as paper 6/6, max |diff| 0.000
+chosen    25%  same as paper 5/6, max |diff| 0.005
+chosen    30%  same as paper 3/6, max |diff| 0.010
+chosen    40%  same as paper 3/6, max |diff| 0.005
+chosen    50%  same as paper 4/6, max |diff| 0.005
+chosen    75%  same as paper 3/6, max |diff| 0.010
+chosen   100%  same as paper 1/6, max |diff| 0.010
+zero       5%  same as paper 6/6, max |diff| 0.000
+zero      10%  same as paper 6/6, max |diff| 0.000
+zero      15%  same as paper 6/6, max |diff| 0.000
+zero      20%  same as paper 6/6, max |diff| 0.000
+zero      25%  same as paper 6/6, max |diff| 0.000
+zero      30%  same as paper 6/6, max |diff| 0.000
+zero      40%  same as paper 6/6, max |diff| 0.000
+zero      50%  same as paper 6/6, max |diff| 0.000
+zero      75%  same as paper 6/6, max |diff| 0.000
+zero     100%  same as paper 6/6, max |diff| 0.000

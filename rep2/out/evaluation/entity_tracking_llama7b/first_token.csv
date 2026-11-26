@@ -1,0 +1,6 @@
+source,group,heads,accuracy,answer_prob,iou entity_tracking_llama7b
+first_token,struct_reader,5,0.212,0.044265039244666696,
+first_token,pos_transmitter,7,0.108,0.022910957246960607,
+first_token,pos_detector,20,0.002,0.0032903727411685395,
+first_token,value_fetcher,40,0.17,0.028922269396018236,
+first_token,circuit,67,0.0,0.0020149034952773944,0.6089830900249111

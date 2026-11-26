@@ -1,0 +1,14 @@
+ioi_r6: 21/28 programs contain word literals (200 distinct words total); TinyStories IoU median 0.53
+   L3H0: 53 e.g. ['an', 'and', 'as', 'at', 'be', 'been', 'but', 'by', 'did', 'do', 'does', 'for']
+   L10H0: 28 e.g. ['After', 'As', 'Before', 'Finally', 'Later', 'Now', 'Once', 'Since', 'Soon', 'Then', 'When', 'While']
+   L9H0: 19 e.g. ['after', 'as', 'before', 'commuting', 'drink', 'gave', 'give', 'hospital', 'house', 'once', 'restaurant', 'school']
+   L8H10: 11 e.g. ['Then', 'When', 'While', 'and', 'are', 'decided', 'gave', 'give', 'is', 'was', 'were']
+   L8H6: 10 e.g. ['After', 'Because', 'Before', 'If', 'Once', 'Since', 'Then', 'When', 'While', 'and']
+   L10H7: 10 e.g. ['and', 'gave', 'give', 'gives', 'giving', 'had', 'said', 'the', 'went', 'were']
+ioi_contrast_r6: 1/28 programs contain word literals (1 distinct words total); TinyStories IoU median 0.60
+   L3H0: 1 e.g. ['content']
+   L9H0: 0 e.g. []
+   L5H8: 0 e.g. []
+   L10H1: 0 e.g. []
+   L10H10: 0 e.g. []
+   L8H10: 0 e.g. []

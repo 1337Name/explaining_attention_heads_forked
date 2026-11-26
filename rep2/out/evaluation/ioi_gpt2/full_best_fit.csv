@@ -1,0 +1,10 @@
+source,group,heads,accuracy,logit_diff,tinystories_gpt2 increase,iou ioi_gpt2,iou tinystories_gpt2
+full_best_fit,induction,5,0.81,1.8528511810302732,,,
+full_best_fit,fuzzy induction,2,1.0,3.225968017578125,,,
+full_best_fit,previous token,2,1.0,4.034384498596191,,,
+full_best_fit,duplicate token,2,1.0,3.2959495162963868,,,
+full_best_fit,s inhibition,4,0.7,0.6998196792602539,,,
+full_best_fit,name mover,3,1.0,4.017243804931641,,,
+full_best_fit,negative name mover,2,1.0,7.26499225616455,,,
+full_best_fit,backup name mover,8,1.0,3.578749465942382,,,
+full_best_fit,circuit,28,0.16,-1.3592301940917968,16.26,0.72,0.68

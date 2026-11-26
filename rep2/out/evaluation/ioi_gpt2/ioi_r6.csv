@@ -1,0 +1,10 @@
+source,group,heads,accuracy,logit_diff,tinystories_gpt2 increase,iou ioi_gpt2,iou tinystories_gpt2
+ioi_r6,induction,5,1.0,3.666840438842773,,,
+ioi_r6,fuzzy induction,2,1.0,3.2628009796142576,,,
+ioi_r6,previous token,2,1.0,4.001057662963867,,,
+ioi_r6,duplicate token,2,1.0,4.168726959228516,,,
+ioi_r6,s inhibition,4,0.98,3.263131599426269,,,
+ioi_r6,name mover,3,1.0,3.838940124511719,,,
+ioi_r6,negative name mover,2,0.97,5.755582542419433,,,
+ioi_r6,backup name mover,8,1.0,3.518465118408203,,,
+ioi_r6,circuit,28,0.95,2.7365357971191404,28.62,0.72,0.51

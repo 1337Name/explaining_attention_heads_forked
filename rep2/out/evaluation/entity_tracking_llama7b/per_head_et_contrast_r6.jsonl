@@ -1,0 +1,28 @@
+{"reference": true, "n": 200, "unmodified": 0.645, "circuit": 0.305}
+{"layer": 8, "head": 21, "roles": ["struct_reader"], "held_out_iou": 0.6349599969208977, "only": 0.61, "all_but": 0.305, "only_prob": 0.18678133571520447, "all_but_prob": 0.033480344969430004}
+{"layer": 12, "head": 23, "roles": ["struct_reader", "pos_transmitter"], "held_out_iou": 0.5985077945895914, "only": 0.605, "all_but": 0.325, "only_prob": 0.19229026522953063, "all_but_prob": 0.03520963727671187}
+{"layer": 11, "head": 9, "roles": ["struct_reader"], "held_out_iou": 0.5303392253639932, "only": 0.66, "all_but": 0.315, "only_prob": 0.2077276350138709, "all_but_prob": 0.03375394177332055}
+{"layer": 8, "head": 12, "roles": ["struct_reader"], "held_out_iou": 0.8137767370055629, "only": 0.65, "all_but": 0.325, "only_prob": 0.21094539253041147, "all_but_prob": 0.033594540809863245}
+{"layer": 11, "head": 23, "roles": ["struct_reader", "pos_transmitter", "pos_detector"], "held_out_iou": 0.5833359939777448, "only": 0.4, "all_but": 0.415, "only_prob": 0.10660072620841675, "all_but_prob": 0.04411182152980473}
+{"layer": 14, "head": 27, "roles": ["pos_transmitter"], "held_out_iou": 0.7463356053957839, "only": 0.65, "all_but": 0.27, "only_prob": 0.21288132814224808, "all_but_prob": 0.02983191807579715}
+{"layer": 19, "head": 12, "roles": ["pos_transmitter"], "held_out_iou": 0.6278257820083588, "only": 0.63, "all_but": 0.295, "only_prob": 0.1975539993820712, "all_but_prob": 0.03209293237596285}
+{"layer": 13, "head": 0, "roles": ["pos_transmitter", "pos_detector"], "held_out_iou": 0.7494148837330443, "only": 0.64, "all_but": 0.32, "only_prob": 0.20184519998030737, "all_but_prob": 0.03471281564387027}
+{"layer": 16, "head": 2, "roles": ["pos_transmitter"], "held_out_iou": 0.7025132690366239, "only": 0.58, "all_but": 0.365, "only_prob": 0.1510244761733338, "all_but_prob": 0.03833536410063971}
+{"layer": 13, "head": 14, "roles": ["pos_transmitter", "pos_detector"], "held_out_iou": 0.6510362473316831, "only": 0.6, "all_but": 0.345, "only_prob": 0.18440173184731976, "all_but_prob": 0.03383747214858886}
+{"layer": 10, "head": 3, "roles": ["pos_detector"], "held_out_iou": 0.7063839450723729, "only": 0.655, "all_but": 0.31, "only_prob": 0.21002444413024932, "all_but_prob": 0.033075477187521754}
+{"layer": 9, "head": 2, "roles": ["pos_detector"], "held_out_iou": 0.7528801439455133, "only": 0.635, "all_but": 0.31, "only_prob": 0.20215943328803404, "all_but_prob": 0.03446566238766536}
+{"layer": 9, "head": 7, "roles": ["pos_detector"], "held_out_iou": 0.7646986124565792, "only": 0.63, "all_but": 0.335, "only_prob": 0.19709732245188205, "all_but_prob": 0.03532950647349935}
+{"layer": 9, "head": 10, "roles": ["pos_detector"], "held_out_iou": 0.6636022870418171, "only": 0.65, "all_but": 0.33, "only_prob": 0.2145711287483573, "all_but_prob": 0.034192963631940076}
+{"layer": 1, "head": 9, "roles": ["pos_detector"], "held_out_iou": 0.6556018247839965, "only": 0.66, "all_but": 0.255, "only_prob": 0.21662113314960152, "all_but_prob": 0.031205012932186946}
+{"layer": 7, "head": 17, "roles": ["pos_detector"], "held_out_iou": 0.6968484309888134, "only": 0.605, "all_but": 0.33, "only_prob": 0.18467354780528694, "all_but_prob": 0.037858597731101326}
+{"layer": 6, "head": 10, "roles": ["pos_detector"], "held_out_iou": 0.5990007737919584, "only": 0.66, "all_but": 0.295, "only_prob": 0.22089134479407221, "all_but_prob": 0.03276410758495331}
+{"layer": 4, "head": 4, "roles": ["pos_detector"], "held_out_iou": 0.7493161041296476, "only": 0.64, "all_but": 0.31, "only_prob": 0.21348541371524335, "all_but_prob": 0.0337672276829835}
+{"layer": 7, "head": 26, "roles": ["pos_detector"], "held_out_iou": 0.9240319838660602, "only": 0.625, "all_but": 0.305, "only_prob": 0.20367849868023769, "all_but_prob": 0.03348016812989954}
+{"layer": 9, "head": 21, "roles": ["pos_detector"], "held_out_iou": 0.6828632133607249, "only": 0.59, "all_but": 0.285, "only_prob": 0.17720526654040442, "all_but_prob": 0.03180301267071627}
+{"layer": 8, "head": 1, "roles": ["pos_detector"], "held_out_iou": 0.8621443847962855, "only": 0.65, "all_but": 0.31, "only_prob": 0.2048917166609317, "all_but_prob": 0.03312131475249771}
+{"layer": 12, "head": 0, "roles": ["pos_detector"], "held_out_iou": 0.5726516562936171, "only": 0.68, "all_but": 0.33, "only_prob": 0.20357688575517385, "all_but_prob": 0.03513318565848749}
+{"layer": 8, "head": 22, "roles": ["pos_detector"], "held_out_iou": 0.6466912622570756, "only": 0.65, "all_but": 0.345, "only_prob": 0.19806825131643563, "all_but_prob": 0.036084850989864206}
+{"layer": 10, "head": 4, "roles": ["pos_detector"], "held_out_iou": 0.7322719586438481, "only": 0.645, "all_but": 0.295, "only_prob": 0.20201967088505626, "all_but_prob": 0.03291368083271664}
+{"layer": 11, "head": 7, "roles": ["pos_detector"], "held_out_iou": 0.4135830937505018, "only": 0.645, "all_but": 0.295, "only_prob": 0.2101462168758735, "all_but_prob": 0.03209410741343163}
+{"layer": 7, "head": 9, "roles": ["pos_detector"], "held_out_iou": 0.7506472138196737, "only": 0.655, "all_but": 0.295, "only_prob": 0.20691478576045483, "all_but_prob": 0.03250163691991474}
+{"layer": 10, "head": 15, "roles": ["pos_detector"], "held_out_iou": 0.8096732361567185, "only": 0.645, "all_but": 0.31, "only_prob": 0.20652029044926168, "all_but_prob": 0.034193604947067795}

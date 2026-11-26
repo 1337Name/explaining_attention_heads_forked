@@ -1,0 +1,6 @@
+source,group,heads,accuracy,answer_prob,iou entity_tracking_llama7b
+et_contrast_r6,struct_reader,5,0.35,0.08179284947892301,
+et_contrast_r6,pos_transmitter,7,0.286,0.0572666667724261,
+et_contrast_r6,pos_detector,20,0.244,0.050173486004030564,
+et_contrast_r6,value_fetcher,40,0.63,0.11367330790217965,
+et_contrast_r6,circuit,67,0.278,0.03297023742785677,0.7046024153250305

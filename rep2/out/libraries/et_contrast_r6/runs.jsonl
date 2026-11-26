@@ -1,0 +1,1 @@
+{"command": "generate", "run": "et_contrast_r6", "task": "entity_tracking_pairs_llama7b", "prompts": "contrast", "rounds": 6, "patience": 2, "heads": "circuit", "llm": "claude-haiku-5-5", "workers": 8, "model_id": "huggyllama/llama-7b", "date": "2026-11-23T19:53:55", "commit": "405f1726bedf0be410d5f8da2214e779974959bd", "dirty": true}

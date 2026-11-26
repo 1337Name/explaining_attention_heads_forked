@@ -6,8 +6,6 @@ symptom), even though the underlying tokenizer.json in the HF cache is fine
 (verified directly via the raw `tokenizers` library). data/gpt2_programs.py
 only ever calls tokenizer(...).input_ids and tokenizer.convert_ids_to_tokens,
 so this shim covers exactly that surface using the raw tokenizers lib.
-convert_tokens_to_ids was added later: synthesised programs call it through
-`embedding_similarity`, which swallows the AttributeError and returns 0.0.
 """
 from huggingface_hub import hf_hub_download
 from tokenizers import Tokenizer
@@ -38,7 +36,6 @@ class GPT2TokShim:
         self._tok = Tokenizer.from_file(path)
         self.pad_token = None
         self.eos_token = '<|endoftext|>'
-        self._unk = self._tok.token_to_id('<|endoftext|>')
 
     def __call__(self, sentence, return_tensors=None, truncation=False, max_length=None):
         ids = self._tok.encode(sentence).ids
@@ -49,20 +46,6 @@ class GPT2TokShim:
     def convert_ids_to_tokens(self, ids):
         ids = ids.tolist() if hasattr(ids, 'tolist') else list(ids)
         return [self._tok.id_to_token(i) for i in ids]
-
-    def convert_tokens_to_ids(self, tokens):
-        """The inverse of convert_ids_to_tokens, for one token or a list.
-
-        Its absence is why `embedding_similarity` returned 0.0 for every pair:
-        it calls this inside a bare `except Exception: return 0.0`, so the
-        missing method looked like "these tokens are unrelated" rather than an
-        error. An unknown token maps to the unk id if the vocabulary has one,
-        else to the <|endoftext|> id, which is what GPT2Tokenizer does.
-        """
-        if isinstance(tokens, str):
-            i = self._tok.token_to_id(tokens)
-            return self._unk if i is None else i
-        return [self.convert_tokens_to_ids(t) for t in tokens]
 
     def encode(self, text):
         return self._tok.encode(text).ids

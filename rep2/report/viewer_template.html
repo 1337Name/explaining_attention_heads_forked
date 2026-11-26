@@ -1,0 +1,273 @@
+<!doctype html>
+<!-- Filled by viewer.py: it replaces the DATA placeholder below with the JSON described in viewer.py's docstring. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention viewer</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f7f9; --ink: #1b1d21; --muted: #646b75; --line: #d9dce1;
+    --masked: #eceef1; --heat-lo: #ffffff; --heat-hi: #0b4a94; --boundary: #eb6834; --focus: #e34948;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a; --panel: #1c1f24; --ink: #e8eaed; --muted: #9aa1ab; --line: #30353c;
+      --masked: #202329; --heat-lo: #14161a; --heat-hi: #8ec2ff;
+    }
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+           display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; padding: 12px 16px; }
+  header label { display: flex; flex-direction: column; gap: 2px; color: var(--muted); font-size: 12px; }
+  select, button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+                   border-radius: 6px; padding: 4px 8px; }
+  button { cursor: pointer; }
+  .nav { display: flex; gap: 4px; }
+  #title { font-weight: 600; font-size: 16px; margin-left: auto; }
+  .legend { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+  .legend .bar { width: 96px; height: 10px; border-radius: 2px; border: 1px solid var(--line);
+                 background: linear-gradient(to right, var(--heat-lo), var(--heat-hi)); }
+  .hint { color: var(--muted); font-size: 12px; padding: 8px 16px 0; }
+  .hint .b { color: var(--boundary); font-weight: 600; }
+  #windows { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; padding: 12px 16px 24px; }
+  .win { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
+  .win[hidden] { display: none; }
+  .stack { position: relative; width: 100%; aspect-ratio: 1; margin-top: 8px; }
+  .stack canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stack .heat { image-rendering: pixelated; }
+  .stack .na { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+               color: var(--muted); background: var(--masked); border-radius: 4px; }
+  .stack .na[hidden] { display: none; }
+  .readout { min-height: 1.4em; margin: 6px 0 4px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .readout b { color: var(--ink); }
+  .tokens { font: 12px/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word;
+            max-height: 260px; overflow: auto; border-top: 1px solid var(--line); padding-top: 6px; }
+  .tokens span { border-radius: 2px; }
+  .tokens span + span { border-left: 1px solid var(--line); }  /* token boundaries: " j|olly" is two tokens */
+  .tokens .future { opacity: 0.35; }
+  .tokens .query { outline: 2px solid var(--focus); outline-offset: -1px; }
+  .tokens .start { box-shadow: inset 2px 0 0 var(--boundary); }
+  @media (max-width: 820px) { #windows { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <label>Text <select id="text"></select></label>
+  <label>Head
+    <span class="nav">
+      <button id="prev" title="previous head (←)">◀</button>
+      <select id="head"></select>
+      <button id="next" title="next head (→)">▶</button>
+    </span>
+  </label>
+  <label>Windows <select id="cols"><option>2</option><option>3</option></select></label>
+  <span class="legend">0% <span class="bar"></span> 100%</span>
+  <span id="title"></span>
+</header>
+<div class="hint">Rows = query token, columns = attended token. <span class="b">Orange line</span>: the target starts
+  (for a repeated story: the second copy). Hover a cell to compare it across windows; click to pin the query row in the text below.</div>
+<main id="windows"></main>
+
+<script>
+const DATA = /*DATA*/null;
+
+const headKeys = Object.keys(DATA.heads);
+const sourceNames = [...new Set(DATA.texts.flatMap(t => Object.keys(t.attention)))];
+const MAX_WINDOWS = 3;
+const state = {
+  text: 0,
+  head: 0,
+  cols: Math.min(3, Math.max(2, sourceNames.length)),
+  sources: [0, 1, 2].map(k => sourceNames[Math.min(k, sourceNames.length - 1)]),
+  hover: null,   // {i, j}: the cell under the mouse, shared by all windows
+  pinned: null,  // query row shown in the token view; null: follow the hover
+};
+
+// ---------- colors ----------
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+let LO, HI, MASKED;
+function readColors() { LO = rgb(css("--heat-lo")); HI = rgb(css("--heat-hi")); MASKED = rgb(css("--masked")); }
+const heat = v => LO.map((lo, k) => Math.round(lo + (HI[k] - lo) * v / 100));
+
+// ---------- data access ----------
+const currentText = () => DATA.texts[state.text];
+const matrixFor = source => currentText().attention[source]?.[headKeys[state.head]];  // undefined: no matrix
+const show = tok => JSON.stringify(tok);
+
+// ---------- controls ----------
+const $ = id => document.getElementById(id);
+
+DATA.texts.forEach((t, k) => $("text").add(new Option(t.name, k)));
+
+const groups = new Map();  // label -> [head keys], in first-appearance order
+headKeys.forEach(h => { const label = DATA.heads[h] || "other"; groups.set(label, [...(groups.get(label) || []), h]); });
+for (const [label, hs] of groups) {
+  const group = document.createElement("optgroup");
+  group.label = label;
+  hs.forEach(h => group.append(new Option(h, headKeys.indexOf(h))));
+  $("head").append(group);
+}
+$("cols").value = state.cols;
+
+$("text").onchange = e => { state.text = +e.target.value; state.hover = state.pinned = null; renderAll(); };
+$("head").onchange = e => { state.head = +e.target.value; renderAll(); };
+$("cols").onchange = e => { state.cols = +e.target.value; renderAll(); };
+const stepHead = d => { state.head = (state.head + d + headKeys.length) % headKeys.length; renderAll(); };
+$("prev").onclick = () => stepHead(-1);
+$("next").onclick = () => stepHead(1);
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowLeft") stepHead(-1);
+  if (e.key === "ArrowRight") stepHead(1);
+});
+
+// ---------- windows ----------
+const windows = [];
+for (let w = 0; w < MAX_WINDOWS; w++) {
+  const el = document.createElement("section");
+  el.className = "win";
+  el.innerHTML = `<label>Source <select></select></label>
+    <div class="stack"><canvas class="heat"></canvas><canvas class="overlay"></canvas><div class="na" hidden>no matrix (program crashed)</div></div>
+    <div class="readout"></div><div class="tokens"></div>`;
+  $("windows").append(el);
+  const win = { el, w, select: el.querySelector("select"), heatCanvas: el.querySelector(".heat"),
+                overlay: el.querySelector(".overlay"), na: el.querySelector(".na"),
+                readout: el.querySelector(".readout"), tokens: el.querySelector(".tokens"), tokenRow: undefined };
+  sourceNames.forEach(s => win.select.add(new Option(s, s)));
+  win.select.value = state.sources[w];
+  win.select.onchange = e => { state.sources[w] = e.target.value; win.tokenRow = undefined; renderWindow(win); };
+
+  win.overlay.addEventListener("mousemove", e => {
+    const n = currentText().tokens.length, r = win.overlay.getBoundingClientRect();
+    const i = Math.min(n - 1, Math.floor((e.clientY - r.top) / r.height * n));
+    const j = Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n));
+    if (state.hover?.i !== i || state.hover?.j !== j) { state.hover = { i, j }; renderHover(); }
+  });
+  win.overlay.addEventListener("mouseleave", () => { state.hover = null; renderHover(); });
+  win.overlay.addEventListener("click", () => {
+    if (!state.hover) return;
+    state.pinned = state.pinned === state.hover.i ? null : state.hover.i;
+    renderHover();
+  });
+  windows.push(win);
+}
+
+function drawHeat(win, mat) {
+  const n = mat.length, canvas = win.heatCanvas;
+  canvas.width = canvas.height = n;  // one pixel per cell, scaled up by CSS
+  const ctx = canvas.getContext("2d"), img = ctx.createImageData(n, n);
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const [r, g, b] = j <= i ? heat(mat[i][j]) : MASKED;
+      const p = 4 * (i * n + j);
+      img.data[p] = r; img.data[p + 1] = g; img.data[p + 2] = b; img.data[p + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function drawOverlay(win, mat) {
+  const canvas = win.overlay, dpr = window.devicePixelRatio || 1;
+  const size = Math.round(canvas.clientWidth * dpr);
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!mat) return;
+  const n = mat.length, cell = size / n, b = currentText().boundary;
+  if (b !== null && b > 0 && b < n) {
+    ctx.strokeStyle = css("--boundary");
+    ctx.lineWidth = 1.5 * dpr;
+    ctx.beginPath();
+    ctx.moveTo(0, b * cell); ctx.lineTo(size, b * cell);
+    ctx.moveTo(b * cell, 0); ctx.lineTo(b * cell, size);
+    ctx.stroke();
+  }
+  const row = state.pinned ?? state.hover?.i;
+  if (row !== undefined && row !== null) {  // band over the query row
+    ctx.fillStyle = css("--focus") + "22";
+    ctx.fillRect(0, row * cell, size, cell);
+  }
+  if (state.hover) {
+    const { i, j } = state.hover;
+    ctx.strokeStyle = css("--focus");
+    ctx.lineWidth = 2 * dpr;
+    const pad = Math.max(cell, 4 * dpr);  // cells are tiny for long texts: draw the marker at least 4px
+    ctx.strokeRect(j * cell + cell / 2 - pad / 2, i * cell + cell / 2 - pad / 2, pad, pad);
+  }
+}
+
+function renderReadout(win, mat) {
+  const tokens = currentText().tokens;
+  if (!mat || !state.hover) { win.readout.textContent = mat ? `${tokens.length} tokens` : ""; return; }
+  const { i, j } = state.hover;
+  const value = j <= i ? `${mat[i][j]}%` : "masked (future)";
+  win.readout.innerHTML = "";
+  win.readout.append(`${i} ${show(tokens[i])} → ${j} ${show(tokens[j])}: `);
+  const b = document.createElement("b"); b.textContent = value; win.readout.append(b);
+}
+
+function renderTokens(win, mat) {
+  const row = state.pinned ?? state.hover?.i ?? null;
+  const key = mat ? row : "none";
+  if (win.tokenRow === key) return;  // only rebuild when the query row changes
+  win.tokenRow = key;
+  const { tokens, boundary } = currentText();
+  win.tokens.innerHTML = "";
+  tokens.forEach((tok, j) => {
+    const span = document.createElement("span");
+    span.textContent = tok;
+    if (j === boundary) span.classList.add("start");
+    if (mat && row !== null) {
+      if (j > row) span.classList.add("future");
+      else {
+        const v = mat[row][j];
+        span.style.background = `rgb(${heat(v).join(",")})`;
+        if (v > 55) span.style.color = css("--bg");
+        span.title = `${row} ${show(tokens[row])} → ${j} ${show(tok)}: ${v}%`;
+      }
+      if (j === row) span.classList.add("query");
+    }
+    win.tokens.append(span);
+  });
+}
+
+function renderWindow(win) {
+  win.el.hidden = win.w >= state.cols;
+  if (win.el.hidden) return;
+  const mat = matrixFor(state.sources[win.w]);
+  win.na.hidden = !!mat;
+  if (mat) drawHeat(win, mat);
+  else win.heatCanvas.width = win.heatCanvas.height = 0;
+  drawOverlay(win, mat);
+  renderReadout(win, mat);
+  renderTokens(win, mat);
+}
+
+function renderHover() {
+  for (const win of windows) {
+    if (win.el.hidden) continue;
+    const mat = matrixFor(state.sources[win.w]);
+    drawOverlay(win, mat);
+    renderReadout(win, mat);
+    renderTokens(win, mat);
+  }
+}
+
+function renderAll() {
+  $("text").value = state.text;
+  $("head").value = state.head;
+  const h = headKeys[state.head];
+  $("title").textContent = DATA.heads[h] ? `${h} · ${DATA.heads[h]}` : h;
+  $("windows").style.setProperty("--cols", state.cols);
+  windows.forEach(win => { win.tokenRow = undefined; renderWindow(win); });
+}
+
+readColors();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); renderAll(); });
+new ResizeObserver(renderHover).observe($("windows"));
+renderAll();
+</script>
+</body>
+</html>

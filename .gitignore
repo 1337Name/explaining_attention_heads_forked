@@ -16,3 +16,21 @@ layer_programs/
 # Paused GPT-2 SAE exploration (not an attention-program library despite the
 # name -- generated_code/ is empty). Kept local; see its eda_phase0/summary.md
 llama_programs_v3/
+
+# rep2 one-off experiments (prompt prototyping, induction, side checks); kept local
+rep2/experiments/*
+# produces a number used in the results (hardcode_check.log), so it stays tracked
+!rep2/experiments/hardcode_check.py
+
+rep2/results/
+# local Python environment
+venv/
+
+# real attention computed by `run.py evidence` (large, regenerable)
+rep2/out/evidence/
+
+# embedding matrices read by models/embeddings.py (regenerable)
+rep2/out/embeddings/
+
+# program patterns computed by `run.py patterns` / evaluate (regenerable)
+rep2/out/patterns/

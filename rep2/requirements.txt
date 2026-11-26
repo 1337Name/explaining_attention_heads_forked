@@ -1,0 +1,23 @@
+# Versions of the venv that produced the results (Python 3.12.3). Install from the repo root:
+#   python -m venv venv && venv/bin/pip install -r rep2/requirements.txt
+#
+# torch: the default wheel of 2.14.1 is built for CUDA 13 (cu130). CUDA 13 needs a recent NVIDIA driver and no
+# longer supports V100 (Volta). On a cluster check `nvidia-smi` first; with an older driver or V100s install a
+# matching build instead, e.g.:  pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1
+transformers==5.18.0
+transformer-lens==4.0.0
+accelerate==1.15.0
+tokenizers==0.23.2
+sentencepiece==0.2.2  # LLaMA tokenizer
+protobuf==7.36.2  # LLaMA tokenizer
+safetensors==0.8.0  # models/embeddings.py reads single tensors
+huggingface_hub==1.33.0
+einops==0.8.2
+numpy==2.5.3
+pandas==3.0.6
+matplotlib==3.11.2
+datasets==5.1.0  # TinyStories download (only if rep2/data/tinystories_1000.json is missing)
+anthropic==2.6.0  # program generation (needs ANTHROPIC_API_KEY in the environment)
+spacy==3.8.16
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

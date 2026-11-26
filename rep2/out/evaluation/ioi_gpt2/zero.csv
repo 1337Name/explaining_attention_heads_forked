@@ -1,0 +1,10 @@
+source,group,heads,accuracy,logit_diff,tinystories_gpt2 increase,tinystories_gpt2 coverage
+zero,induction,5,0.93,6.076457090377808,,
+zero,fuzzy induction,2,0.99,3.2501956939697267,,
+zero,previous token,2,1.0,3.7434370040893556,,
+zero,duplicate token,2,0.99,3.839008102416992,,
+zero,s inhibition,4,0.64,0.5980461120605469,,
+zero,name mover,3,1.0,4.19440185546875,,
+zero,negative name mover,2,1.0,6.725124015808105,,
+zero,backup name mover,8,1.0,3.7770982360839844,,
+zero,circuit,28,0.31,-0.8657537078857422,62.492055509288164,1.0

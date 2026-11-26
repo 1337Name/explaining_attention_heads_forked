@@ -1,0 +1,81 @@
+nohup: ignoring input
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 125/148 [00:00<00:00, 1228.40it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1438.15it/s]
+10:07:03 sweep: 10/144 heads replaced, increase 102, coverage 1
+10:07:12 sweep: 20/144 heads replaced, increase 1.26e+03, coverage 1
+10:07:23 sweep: 30/144 heads replaced, increase 1e+03, coverage 1
+10:07:32 sweep: 40/144 heads replaced, increase 2.2e+03, coverage 1
+10:07:41 sweep: 50/144 heads replaced, increase 487, coverage 1
+10:07:50 sweep: 60/144 heads replaced, increase 1.03e+03, coverage 1
+10:08:02 sweep: 70/144 heads replaced, increase 1.02e+03, coverage 1
+10:08:11 sweep: 80/144 heads replaced, increase 1.16e+03, coverage 1
+10:08:21 sweep: 90/144 heads replaced, increase 991, coverage 1
+10:08:32 sweep: 100/144 heads replaced, increase 1.02e+03, coverage 1
+10:08:42 sweep: 110/144 heads replaced, increase 2.17e+03, coverage 1
+10:08:52 sweep: 120/144 heads replaced, increase 1.88e+03, coverage 1
+10:09:04 sweep: 130/144 heads replaced, increase 2.67e+03, coverage 1
+10:09:15 sweep: 140/144 heads replaced, increase 6.73e+03, coverage 1
+10:09:28 sweep: 10/144 heads replaced, increase 113, coverage 1
+10:09:38 sweep: 20/144 heads replaced, increase 1.3e+03, coverage 1
+10:09:47 sweep: 30/144 heads replaced, increase 920, coverage 1
+10:09:56 sweep: 40/144 heads replaced, increase 2.24e+03, coverage 1
+10:10:05 sweep: 50/144 heads replaced, increase 1.04e+03, coverage 1
+10:10:16 sweep: 60/144 heads replaced, increase 2.96e+03, coverage 1
+10:10:25 sweep: 70/144 heads replaced, increase 3.49e+03, coverage 1
+10:10:35 sweep: 80/144 heads replaced, increase 4.4e+03, coverage 1
+10:10:46 sweep: 90/144 heads replaced, increase 4.44e+03, coverage 1
+10:10:56 sweep: 100/144 heads replaced, increase 4.41e+03, coverage 1
+10:11:06 sweep: 110/144 heads replaced, increase 6.46e+03, coverage 1
+10:11:18 sweep: 120/144 heads replaced, increase 7.09e+03, coverage 1
+10:11:28 sweep: 130/144 heads replaced, increase 1.77e+04, coverage 1
+10:11:39 sweep: 140/144 heads replaced, increase 2.23e+04, coverage 1
+10:11:54 sweep: 10/144 heads replaced, increase 20.7, coverage 1
+10:12:03 sweep: 20/144 heads replaced, increase 46.9, coverage 1
+10:12:12 sweep: 30/144 heads replaced, increase 77.1, coverage 1
+10:12:23 sweep: 40/144 heads replaced, increase 122, coverage 1
+10:12:32 sweep: 50/144 heads replaced, increase 195, coverage 1
+10:12:42 sweep: 60/144 heads replaced, increase 806, coverage 1
+10:12:52 sweep: 70/144 heads replaced, increase 913, coverage 1
+10:13:04 sweep: 80/144 heads replaced, increase 1.04e+03, coverage 1
+10:13:13 sweep: 90/144 heads replaced, increase 1.06e+03, coverage 1
+10:13:22 sweep: 100/144 heads replaced, increase 3.36e+03, coverage 1
+10:13:32 sweep: 110/144 heads replaced, increase 3.47e+03, coverage 1
+10:13:41 sweep: 120/144 heads replaced, increase 4.14e+03, coverage 1
+10:13:54 sweep: 130/144 heads replaced, increase 3.87e+03, coverage 1
+10:14:04 sweep: 140/144 heads replaced, increase 4.03e+03, coverage 1
+10:14:17 sweep: 10/144 heads replaced, increase 3.58, coverage 1
+10:14:25 sweep: 20/144 heads replaced, increase 15.9, coverage 1
+10:14:33 sweep: 30/144 heads replaced, increase 36.1, coverage 1
+10:14:43 sweep: 40/144 heads replaced, increase 59.1, coverage 1
+10:14:53 sweep: 50/144 heads replaced, increase 151, coverage 1
+10:15:03 sweep: 60/144 heads replaced, increase 4.49e+03, coverage 1
+10:15:12 sweep: 70/144 heads replaced, increase 4.43e+03, coverage 1
+10:15:21 sweep: 80/144 heads replaced, increase 4.49e+03, coverage 1
+10:15:31 sweep: 90/144 heads replaced, increase 4.51e+03, coverage 1
+10:15:41 sweep: 100/144 heads replaced, increase 4.97e+03, coverage 1
+10:15:51 sweep: 110/144 heads replaced, increase 4.73e+03, coverage 1
+10:16:02 sweep: 120/144 heads replaced, increase 5.12e+03, coverage 1
+10:16:12 sweep: 130/144 heads replaced, increase 4.8e+03, coverage 1
+10:16:22 sweep: 140/144 heads replaced, increase 3.65e+03, coverage 1
+10:16:36 sweep: 10/144 heads replaced, increase 2.99, coverage 0.9
+10:16:45 sweep: 20/144 heads replaced, increase 27.2, coverage 0.95
+10:16:54 sweep: 30/144 heads replaced, increase 42, coverage 0.967
+10:17:04 sweep: 40/144 heads replaced, increase 58.8, coverage 0.975
+10:17:13 sweep: 50/144 heads replaced, increase 64.3, coverage 0.98
+10:17:22 sweep: 60/144 heads replaced, increase 92.9, coverage 0.983
+10:17:31 sweep: 70/144 heads replaced, increase 126, coverage 0.986
+10:17:42 sweep: 80/144 heads replaced, increase 211, coverage 0.988
+10:17:51 sweep: 90/144 heads replaced, increase 302, coverage 0.989
+10:18:01 sweep: 100/144 heads replaced, increase 393, coverage 0.99
+10:18:12 sweep: 110/144 heads replaced, increase 524, coverage 0.991
+10:18:21 sweep: 120/144 heads replaced, increase 549, coverage 0.992
+10:18:31 sweep: 130/144 heads replaced, increase 613, coverage 0.992
+10:18:41 sweep: 140/144 heads replaced, increase 715, coverage 0.993
+
+[baselines] perplexity increase (%), 5 stories
+lower_diagonal  max |diff| 203.431 pp over 144 steps   k=36: 1680.8 vs 1680.8, k=72: 1084.8 vs 1084.8, k=108: 1824.8 vs 1824.8, k=144: 7985.4 vs 7985.3
+true_random     max |diff| 14509.695 pp over 123 steps   k=36: 1630.2 vs 1794.4, k=72: 4207.1 vs 3033.3, k=108: 6087.3 vs 6873.0
+random_program  max |diff| 7274.448 pp over 123 steps   k=36: 99.9 vs 257.2, k=72: 906.3 vs 2311.1, k=108: 3328.1 vs 6900.0
+first_token     k=144: 1997.3   (no paper version)
+intended        k=144: 754.0   (no paper version)
+
+program runs that crashed: {'first_token_bias_stochastic_L7H11': 5}
