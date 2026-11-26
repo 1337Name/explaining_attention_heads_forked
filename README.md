@@ -1,10 +1,6 @@
 ```
 explaining_attention_heads_forked/
-├── code/
-│   ├── archive/
-│   └── lib/
-├── data/
-│   └── evaluations/
+
 ├── rep2/
 │   ├── data/
 │   │   ├── entity_tracking/
@@ -18,13 +14,13 @@ explaining_attention_heads_forked/
 │   │   │   └── ioi_gpt2/
 │   │   ├── libraries/
 │   │   │   ├── et_contrast_r6/
-│   │   │   │   └── llm_cache/
+│   │   │   │   └── PROGRARMS
 │   │   │   ├── full/
-│   │   │   │   └── llm_cache/
+│   │   │   │   └── PROGAMS
 │   │   │   ├── ioi_contrast_r6/
-│   │   │   │   └── llm_cache/
+│   │   │   │   └── PROGRAMS
 │   │   │   └── ioi_r6/
-│   │   │       └── llm_cache/
+│   │   │       └── PROGRRAMS
 │   │   └── reproduction/
 │   │       ├── full/
 │   │       ├── ioi_contrast_r6/
@@ -35,9 +31,4 @@ explaining_attention_heads_forked/
 │   ├── report/
 │   ├── synthesis/
 │   └── tasks/
-└── results/
-    ├── plots/
-    │   └── figure_4_2/
-    ├── replacement_run_v2/
-    └── run_logs/
 ```
